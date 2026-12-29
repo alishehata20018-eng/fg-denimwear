@@ -52,6 +52,14 @@ export interface Product {
 
 export const STORE_PHONE_DISPLAY = '01154344176';
 export const STORE_WHATSAPP_NUMBER = '201154344176';
+export const CURRENCY_CODE = 'EGP';
+
+export function formatPrice(amount: number, locale: 'en' | 'ar'): string {
+  const formatted = Number(amount || 0).toLocaleString('en-US', {
+    maximumFractionDigits: 2,
+  });
+  return locale === 'ar' ? `${formatted} ج.م` : `${formatted} EGP`;
+}
 
 export const ASSETS = {
   // Flagship 2027 FG Denim Wear metallic logo emblem for the Hero stage
@@ -266,7 +274,7 @@ export const PRODUCTS: Product[] = [
     nameAr: 'هودي أوفرسايز فحمي رمادي',
     category: 'Hoodies',
     sizeGuideKey: 'hoodie',
-    price: 78,
+    price: 950,
     shortNote: 'Front & Back Print · Heavy Fleece',
     shortNoteAr: 'طباعة وش وظهر · ميلتون تقيل',
     description:
@@ -295,7 +303,7 @@ export const PRODUCTS: Product[] = [
     nameAr: 'هودي أوفرسايز أخضر غامق',
     category: 'Hoodies',
     sizeGuideKey: 'hoodie',
-    price: 78,
+    price: 950,
     shortNote: 'Front & Back Print · Heavy Fleece',
     shortNoteAr: 'طباعة وش وظهر · ميلتون تقيل',
     description:
@@ -324,7 +332,7 @@ export const PRODUCTS: Product[] = [
     nameAr: 'هودي أوفرسايز أسود',
     category: 'Hoodies',
     sizeGuideKey: 'hoodie',
-    price: 78,
+    price: 950,
     shortNote: 'Front & Back Print · Clean Hood',
     shortNoteAr: 'طباعة وش وظهر · كابيشو بدون رباط',
     description:
@@ -355,7 +363,7 @@ export const PRODUCTS: Product[] = [
     nameAr: 'بنطلون جينز باجي أسود',
     category: 'Jeans',
     sizeGuideKey: 'pants',
-    price: 89,
+    price: 1150,
     shortNote: 'Wide Stacked Leg · Heavy Denim',
     shortNoteAr: 'قصة باجي واسعة · جينز تقيل',
     description:
@@ -384,7 +392,7 @@ export const PRODUCTS: Product[] = [
     nameAr: 'بنطلون جينز باجي أزرق غامق',
     category: 'Jeans',
     sizeGuideKey: 'pants',
-    price: 89,
+    price: 1150,
     shortNote: 'Vintage Wash · Wide Baggy Cut',
     shortNoteAr: 'غسلة فينتدج · قصة باجي',
     description:
@@ -413,7 +421,7 @@ export const PRODUCTS: Product[] = [
     nameAr: 'بنطلون جينز باجي أزرق ثلجي',
     category: 'Jeans',
     sizeGuideKey: 'pants',
-    price: 89,
+    price: 1150,
     shortNote: 'Ice Blue Wash · Loose Stacked Fit',
     shortNoteAr: 'لون ثلجي فاتح · باجي مريح',
     description:
@@ -442,7 +450,7 @@ export const PRODUCTS: Product[] = [
     nameAr: 'بنطلون جينز باجي رمادي',
     category: 'Jeans',
     sizeGuideKey: 'pants',
-    price: 89,
+    price: 1150,
     shortNote: 'Washed Slate · Wide Silhouette',
     shortNoteAr: 'رمادي مغسول · واسع مريح',
     description:
@@ -473,7 +481,7 @@ export const PRODUCTS: Product[] = [
     nameAr: 'سويت بانتس واسع أسود',
     category: 'Sweatpants',
     sizeGuideKey: 'pants',
-    price: 62,
+    price: 750,
     shortNote: 'Heavy Fleece · Open Hem · Pintuck Seam',
     shortNoteAr: 'ميلتون تقيل · رجل مفتوحة · كسرة أمامية',
     description:
@@ -502,7 +510,7 @@ export const PRODUCTS: Product[] = [
     nameAr: 'سويت بانتس واسع رمادي فاتح',
     category: 'Sweatpants',
     sizeGuideKey: 'pants',
-    price: 62,
+    price: 750,
     shortNote: 'Melange Fleece · Drawstring Waist',
     shortNoteAr: 'ميلتون رمادي · وسط استيك ورباط',
     description:
@@ -526,8 +534,8 @@ export const PRODUCTS: Product[] = [
   },
 ];
 
-export const FREE_SHIPPING_THRESHOLD = 150;
-export const FLAT_SHIPPING_FEE = 12;
+export const FREE_SHIPPING_THRESHOLD = 2000;
+export const FLAT_SHIPPING_FEE = 60;
 
 export const INFO_CONTENT: Record<
   'shipping' | 'sizing' | 'privacy',
@@ -548,8 +556,8 @@ export const INFO_CONTENT: Record<
       {
         heading: 'Dispatch & Delivery',
         headingAr: 'موعد التوصيل',
-        body: 'In-stock FG Denim Wear orders ship within 1 business day. Standard shipping is $12, or free on orders over $150. Cash on Delivery is available. Order help on WhatsApp: 01154344176.',
-        bodyAr: 'يتم شحن الطلبات خلال يوم عمل واحد. الشحن مجاني فوق ١٥٠$ مع إتاحة الدفع عند الاستلام. للتواصل والطلبات على واتساب: 01154344176.',
+        body: 'In-stock FG Denim Wear orders ship within 1 business day. Standard shipping is 60 EGP, or free on orders over 2,000 EGP. Cash on Delivery is available. Order help on WhatsApp: 01154344176.',
+        bodyAr: 'يتم شحن الطلبات خلال يوم عمل واحد. سعر الشحن 60 ج.م أو مجاني للطلبات فوق 2,000 ج.م مع إتاحة الدفع عند الاستلام. للتواصل والطلبات على واتساب: 01154344176.',
       },
       {
         heading: '30-Day Free Exchanges',

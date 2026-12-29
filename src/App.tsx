@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { Check, ShoppingBag } from 'lucide-react';
-import { PRODUCTS, type Product, type ProductCategory } from './data/products';
+import { formatPrice, PRODUCTS, type Product, type ProductCategory } from './data/products';
 import { LocaleProvider, useLocale } from './i18n/LocaleContext';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
@@ -352,7 +352,8 @@ function StorefrontContent() {
               {locale === 'ar' ? addedNotice.product.nameAr : addedNotice.product.name}
             </p>
             <p className="text-[12px] text-white/65 tabular-nums">
-              {t('Size', 'مقاس')} {addedNotice.size} · ${addedNotice.product.price * addedNotice.quantity}
+              {t('Size', 'مقاس')} {addedNotice.size} ·{' '}
+              {formatPrice(addedNotice.product.price * addedNotice.quantity, locale)}
             </p>
           </div>
 

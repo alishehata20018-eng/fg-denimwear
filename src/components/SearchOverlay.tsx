@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Search, X } from 'lucide-react';
-import type { Product } from '../data/products';
+import { formatPrice, type Product } from '../data/products';
 import { useLocale } from '../i18n/LocaleContext';
 import { ResilientImage } from './ResilientImage';
 
@@ -121,7 +121,7 @@ export function SearchOverlay({
                         {title}
                       </p>
                       <p className="text-[13px] text-[#4A4A4F] tabular-nums">
-                        ${item.price}
+                        {formatPrice(item.price, locale)}
                       </p>
                     </button>
                   );

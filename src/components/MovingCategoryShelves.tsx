@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowUpRight, Scissors, Shirt, Wind } from 'lucide-react';
-import { type Product } from '../data/products';
+import { formatPrice, type Product } from '../data/products';
 import { useLocale } from '../i18n/LocaleContext';
 import { ResilientImage } from './ResilientImage';
 
@@ -138,8 +138,8 @@ function ProductCard({
         </button>
 
         <div className="mt-auto pt-4 flex items-center justify-between gap-3 border-t border-[#ECEAE3]">
-          <span className="text-[17px] font-semibold text-[#0A0A0A] tabular-nums">
-            ${product.price}
+          <span className="text-[16px] sm:text-[17px] font-semibold text-[#0A0A0A] tabular-nums whitespace-nowrap">
+            {formatPrice(product.price, locale)}
           </span>
           <button
             type="button"

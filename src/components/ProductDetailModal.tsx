@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { X, Minus, Plus, Check, MessageCircle } from 'lucide-react';
 import {
+  formatPrice,
   SIZE_FIT_GUIDE,
   STORE_PHONE_DISPLAY,
   STORE_WHATSAPP_NUMBER,
@@ -72,7 +73,7 @@ export function ProductDetailModal({
   };
 
   const quickWhatsappHref = `https://wa.me/${STORE_WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    `${t('FG Denim Wear Order', 'طلب من FG Denim Wear')}\n• ${title} (${selectedSize} / ${colorLabel}) x${quantity} = $${product.price * quantity}`
+    `${t('FG Denim Wear Order', 'طلب من FG Denim Wear')}\n• ${title} (${selectedSize} / ${colorLabel}) x${quantity} = ${formatPrice(product.price * quantity, locale)}`
   )}`;
 
   return (
@@ -200,15 +201,15 @@ export function ProductDetailModal({
 
             <div className="mt-2.5 flex items-baseline gap-3 tabular-nums">
               <span className="text-xl font-semibold text-[#0A0A0A]">
-                ${product.price}
+                {formatPrice(product.price, locale)}
               </span>
               {product.originalPrice && (
                 <>
                   <span className="text-[15px] text-[#6B6B72] line-through">
-                    ${product.originalPrice}
+                    {formatPrice(product.originalPrice, locale)}
                   </span>
                   <span className="text-[12px] font-medium text-[#0A0A0A]">
-                    {t(`Save $${savings}`, `وفر $${savings}`)}
+                    {t(`Save ${formatPrice(savings, 'en')}`, `وفر ${formatPrice(savings, 'ar')}`)}
                   </span>
                 </>
               )}
@@ -392,8 +393,8 @@ export function ProductDetailModal({
                 className="flex-1 h-12 bg-[#0A0A0A] text-white text-[13px] font-semibold tracking-[0.04em] hover:bg-[#23252A] active:scale-[0.98] transition-all cursor-pointer tabular-nums"
               >
                 {t(
-                  `Add to Bag — $${product.price * quantity}`,
-                  `أضف للشنطة — $${product.price * quantity}`
+                  `Add to Bag — ${formatPrice(product.price * quantity, 'en')}`,
+                  `أضف للشنطة — ${formatPrice(product.price * quantity, 'ar')}`
                 )}
               </button>
             </div>

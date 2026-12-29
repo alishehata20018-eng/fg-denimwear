@@ -17,8 +17,8 @@ const ANNOUNCEMENTS = [
     ar: 'FG Denim Wear · 2027 — للطلب واتساب: 01154344176',
   },
   {
-    en: 'Free shipping over $150 · Cash on Delivery available',
-    ar: 'شحن مجاني فوق ١٥٠$ · متاح الدفع عند الاستلام',
+    en: 'Free shipping over 2,000 EGP · Cash on Delivery available',
+    ar: 'شحن مجاني فوق 2,000 ج.م · متاح الدفع عند الاستلام',
   },
 ];
 

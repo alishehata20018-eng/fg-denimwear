@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import {
   FLAT_SHIPPING_FEE,
+  formatPrice,
   FREE_SHIPPING_THRESHOLD,
   STORE_PHONE_DISPLAY,
   STORE_WHATSAPP_NUMBER,
@@ -93,7 +94,7 @@ export function CartDrawer({
   const buildWhatsAppHref = (orderRef?: string) => {
     const lines = items.map(
       (i) =>
-        `• ${locale === 'ar' ? i.product.nameAr : i.product.name} (${i.size} / ${i.color}) x${i.quantity} = $${i.product.price * i.quantity}`
+        `• ${locale === 'ar' ? i.product.nameAr : i.product.name} (${i.size} / ${i.color}) x${i.quantity} = ${formatPrice(i.product.price * i.quantity, locale)}`
     );
     const payLabel =
       paymentMethod === 'cod'
@@ -105,7 +106,7 @@ export function CartDrawer({
     const message = [
       header,
       ...lines,
-      `${t('Total', 'الإجمالي')}: $${total} (${shippingFee === 0 ? t('Free shipping', 'شحن مجاني') : `${t('Shipping', 'شحن')} $${shippingFee}`})`,
+      `${t('Total', 'الإجمالي')}: ${formatPrice(total, locale)} (${shippingFee === 0 ? t('Free shipping', 'شحن مجاني') : `${t('Shipping', 'شحن')} ${formatPrice(shippingFee, locale)}`})`,
       `${t('Payment', 'طريقة الدفع')}: ${payLabel}`,
       fullName.trim() ? `${t('Name', 'الاسم')}: ${fullName.trim()}` : '',
       phone.trim() ? `${t('Phone', 'الموبايل')}: ${phone.trim()}` : '',
@@ -291,8 +292,8 @@ export function CartDrawer({
                 <p className="text-[12px] text-[#0A0A0A] mb-2 tabular-nums">
                   {remainingForFreeShip > 0
                     ? t(
-                        `Add $${remainingForFreeShip} more for free shipping.`,
-                        `أضف $${remainingForFreeShip} كمان للشحن المجاني.`
+                        `Add ${formatPrice(remainingForFreeShip, 'en')} more for free shipping.`,
+                        `أضف ${formatPrice(remainingForFreeShip, 'ar')} كمان للشحن المجاني.`
                       )
                     : t('Your order gets free shipping.', 'طلبك مؤهل للشحن المجاني.')}
                 </p>
@@ -388,11 +389,11 @@ export function CartDrawer({
 
                             <div className="text-end tabular-nums">
                               <span className="text-[14px] font-semibold text-[#0A0A0A]">
-                                ${item.product.price * item.quantity}
+                                {formatPrice(item.product.price * item.quantity, locale)}
                               </span>
                               {item.product.originalPrice && (
                                 <span className="block text-[11px] text-[#4A4A4F] line-through">
-                                  ${item.product.originalPrice * item.quantity}
+                                  {formatPrice(item.product.originalPrice * item.quantity, locale)}
                                 </span>
                               )}
                             </div>
@@ -410,16 +411,18 @@ export function CartDrawer({
                 {bundleSavings > 0 && (
                   <div className="flex justify-between text-[13px] text-[#0A0A0A] tabular-nums">
                     <span>{t('Bundle savings', 'توفير الطقم')}</span>
-                    <span className="font-medium">−${bundleSavings}</span>
+                    <span className="font-medium">−{formatPrice(bundleSavings, locale)}</span>
                   </div>
                 )}
                 <div className="flex justify-between text-[13px] text-[#4A4A4F] tabular-nums">
                   <span>{t('Shipping', 'الشحن')}</span>
-                  <span>{shippingFee === 0 ? t('Free', 'مجاني') : `$${shippingFee}`}</span>
+                  <span>
+                    {shippingFee === 0 ? t('Free', 'مجاني') : formatPrice(shippingFee, locale)}
+                  </span>
                 </div>
                 <div className="pt-2 border-t border-[#DFDCD5] flex justify-between text-[16px] font-semibold text-[#0A0A0A] tabular-nums">
                   <span>{t('Total', 'الإجمالي')}</span>
-                  <span>${total}</span>
+                  <span>{formatPrice(total, locale)}</span>
                 </div>
                 <button
                   type="button"
@@ -590,7 +593,7 @@ export function CartDrawer({
             <div className="px-6 py-4 border-t border-[#DFDCD5] bg-white shrink-0 space-y-2.5">
               <div className="flex justify-between text-[15px] font-semibold text-[#0A0A0A] tabular-nums">
                 <span>{t('Total', 'الإجمالي')}</span>
-                <span>${total}</span>
+                <span>{formatPrice(total, locale)}</span>
               </div>
               <button
                 type="submit"
@@ -642,7 +645,9 @@ export function CartDrawer({
               </div>
               <div className="flex justify-between pt-2 border-t border-[#DFDCD5]">
                 <dt className="text-[#0A0A0A] font-semibold">{t('Total', 'الإجمالي')}</dt>
-                <dd className="text-[#0A0A0A] font-semibold tabular-nums">${lastOrder.total}</dd>
+                <dd className="text-[#0A0A0A] font-semibold tabular-nums">
+                  {formatPrice(lastOrder.total, locale)}
+                </dd>
               </div>
             </dl>
 

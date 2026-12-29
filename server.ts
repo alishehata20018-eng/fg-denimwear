@@ -363,6 +363,7 @@ async function createServer() {
       res.json({
         synced: false,
         storeUrl,
+        currency: 'EGP',
         whatsappNumber: '201154344176',
         orderNumber: `FG-${Math.floor(1000 + Math.random() * 9000)}`,
         message: 'Order recorded locally. Configure EASY_ORDERS_API_KEY in Secrets to sync directly with EasyOrders.',
@@ -422,6 +423,7 @@ async function createServer() {
       res.json({
         synced: true,
         storeUrl,
+        currency: 'EGP',
         whatsappNumber: '201154344176',
         orderId: data.id,
         orderNumber: data.short_id ? `EO-${data.short_id}` : String(data.id || `FG-${Date.now()}`),

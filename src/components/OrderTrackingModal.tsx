@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { X, Search, Package } from 'lucide-react';
+import { formatPrice } from '../data/products';
 import { useLocale } from '../i18n/LocaleContext';
 
 interface OrderTrackingModalProps {
@@ -18,7 +19,7 @@ interface TrackedOrder {
 }
 
 export function OrderTrackingModal({ isOpen, onClose }: OrderTrackingModalProps) {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
   const [orderRef, setOrderRef] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -143,7 +144,7 @@ export function OrderTrackingModal({ isOpen, onClose }: OrderTrackingModalProps)
                 <div className="flex justify-between">
                   <dt className="text-[#4A4A4F]">{t('Total', 'الإجمالي')}</dt>
                   <dd className="text-[#0D0E10] font-medium tabular-nums">
-                    ${result.totalCost}
+                    {formatPrice(result.totalCost, locale)}
                   </dd>
                 </div>
               )}
