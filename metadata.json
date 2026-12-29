@@ -1,0 +1,6 @@
+{
+  "name": "ZEN",
+  "description": "Minimalist winter streetwear and essential apparel storefront by ZEN.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

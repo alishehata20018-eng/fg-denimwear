@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #0A0A0A;
+  --color-obsidian: #0B0C0E;
+  --color-charcoal: #141619;
+  --color-surface: #ECEAE4;
+  --color-ink-muted: #4A4A4F;
+  --color-hairline: #D5D2CA;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-obsidian);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  button, a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.flow-stone-section {
+  background: linear-gradient(155deg, #F1EFEA 0%, #E2DFD8 52%, #EAE8E2 100%);
+}
+
+.flow-mist-section {
+  background: linear-gradient(180deg, #E8E5DE 0%, #F2F0EB 48%, #E1DED6 100%);
+}
+
+.flow-obsidian-section {
+  background:
+    radial-gradient(ellipse 70% 55% at 15% 40%, rgba(255, 255, 255, 0.08) 0%, transparent 70%),
+    linear-gradient(145deg, #090A0C 0%, #15181E 58%, #0A0B0D 100%);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes heroZoom {
+  0% {
+    transform: scale(1.01);
+  }
+  100% {
+    transform: scale(1.06);
+  }
+}
+
+.animate-hero-zoom {
+  animation: heroZoom 9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes bagCatchBounce {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  30% {
+    transform: translateY(5px) scale(0.92);
+  }
+  55% {
+    transform: translateY(-4px) scale(1.16);
+  }
+  78% {
+    transform: translateY(1px) scale(0.98);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-bag-catch {
+  animation: bagCatchBounce 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes bagRingPulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+.animate-bag-ring {
+  animation: bagRingPulse 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cardSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-card-slide-in {
+  animation: cardSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-hero-zoom,
+  .animate-bag-catch,
+  .animate-bag-ring,
+  .animate-card-slide-in {
+    animation: none;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
